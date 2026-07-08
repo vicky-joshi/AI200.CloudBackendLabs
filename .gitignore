@@ -1,0 +1,11 @@
+.env
+.venv*/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+local.settings.json
+__azurite_db_*
+__blobstorage__/
+*.egg-info/
+.python_packages
+AI-200_DAILY_NOTES.md
