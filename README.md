@@ -2,7 +2,7 @@
 
 Focused Python labs for mastering AI-200: Developing AI Cloud Solutions on Azure.
 
-This is intentionally a small backend project. Each AI-200 phase will add one understandable capability before we move to the next service.
+This is intentionally a small backend project. Each AI-200 phase will add one understandable capability before we move to the next service...
 
 ## Scenario
 
