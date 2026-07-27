@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
+from uuid import uuid4
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ExamResult(BaseModel):
@@ -34,7 +35,24 @@ class LearningRequestSubmittedMessage(BaseModel):
     priority: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+
 class RuntimeConfigurationResponse(BaseModel):
     label: str
     daily_minutes: int
     recommendations_enabled: bool
+
+
+class LearningRequestDocument(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: str = Field(default_factory=lambda: str(uuid4()))
+    student_id: str = Field(alias="studentId")
+    student: str
+    topic: str
+    goal: str
+    priority: str
+    status: str = "pending"
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc),
+        alias="createdAt",
+    )
