@@ -10,7 +10,7 @@ This tracker is for mastering AI-200 before moving to AI-103. It is deliberately
 
 ## Current Status Dashboard
 
-Last status update: 2026-07-04
+Last status update: 2026-07-27
 
 | Status | Meaning |
 | --- | --- |
@@ -24,14 +24,14 @@ Last status update: 2026-07-04
 
 | Area | Status | Current position |
 | --- | --- | --- |
-| Sprint plan | `[ACTIVE]` | 8-week AI-200 sprint at approximately 3 hours/day. |
+| Sprint plan | `[ACTIVE]` | Recovery schedule at approximately 3 hours/day; the original 8-week date is no longer realistic after the July study gaps. |
 | Project style | `[ACTIVE]` | Building a functional AI cloud backend, not only theory. |
-| Current project slice | `[ACTIVE]` | FastAPI loads one reusable runtime-configuration service at startup, exposes safe settings through an endpoint, and closes Azure resources at shutdown. |
-| Current concept | `[ACTIVE]` | Key Vault secret refresh and final configuration failure diagnosis. |
-| Next implementation | `[ACTIVE]` | Configure independent Key Vault secret refresh, complete Phase 3 review, and begin Cosmos DB. |
-| Next Azure topic | `[NEXT]` | Complete provider refresh and failure review, close Phase 3, then begin Cosmos DB. |
-| Azure resources | `[ACTIVE]` | User-created Service Bus, Key Vault, and Free App Configuration resources exist. No further Azure resources will be created, changed, or deleted without explicit consent. |
-| Exam target | `[ACTIVE]` | Target ready window is 2026-08-08 through 2026-08-13. |
+| Current project slice | `[ACTIVE]` | Cosmos DB SDK CRUD, partition-key queries, RU inspection, pagination, and a real Azure Functions Change Feed trigger are working. |
+| Current concept | `[ACTIVE]` | Cosmos DB vector embedding policy, vector indexing policy, and filtered similarity search. |
+| Next implementation | `[ACTIVE]` | Add a three-dimensional cosine vector policy and `flat` index to the existing lab container, then query with `VectorDistance`. |
+| Next Azure topic | `[NEXT]` | Close Cosmos DB vector search and begin Azure Database for PostgreSQL with `pgvector`. |
+| Azure resources | `[ACTIVE]` | User-created Service Bus, Key Vault, Free App Configuration, and Free Tier Cosmos DB resources exist. No further Azure resources will be created, changed, or deleted without explicit consent. |
+| Exam target | `[ACTIVE]` | Revised implementation-complete target is 2026-09-06; realistic exam-readiness window is 2026-09-14 through 2026-09-21, subject to the final readiness gate. |
 
 ### Current Azure Lab Inventory
 
@@ -49,7 +49,8 @@ Last status update: 2026-07-04
 | Local Function triggers | `[DONE]` | `HealthCheck` HTTP trigger, `DailyStudyReminder` timer trigger, and `ProcessLearningRequest` Service Bus trigger all loaded locally. |
 | Key Vault `ai200kvjoshi202606` | `[ACTIVE]` | Azure RBAC enabled; the learner has `Key Vault Secrets Officer` at vault scope for the lab. |
 | Secret `ai200-test-secret` | `[DONE]` | Two versions created; Python retrieved the current version and a pinned older version without logging the secret value. |
-| App Configuration `ai200-appconfig-joshi-202606` | `[ACTIVE]` | Free tier; provider loads labelled settings, evaluates `EnableRecommendations`, and resolves `Learning:TestSecret` from Key Vault without logging the value. |
+| App Configuration `ai200-appconfig-free-joshi-202607` | `[DONE]` | Free tier in `centralindia`; all five settings, labels, feature flag, sentinel, and Key Vault reference were migrated and verified. The accidentally created Standard store was deleted on 2026-07-14 to stop its daily charge. |
+| Cosmos DB `ai200-cosmos-joshi-202607` | `[ACTIVE]` | Free Tier in `centralindia`; database `ai200-learning-db` has `learning-requests` and `leases` at 400 RU/s each. CRUD, RU inspection, pagination, Change Feed, and the Cosmos DB trigger are verified; vector search is active. |
 
 ### Current Open Gaps
 
@@ -71,8 +72,9 @@ Last status update: 2026-07-04
 | 0C | `[ACTIVE]` | Azure identity basics done; service-principal environment auth and connection-string cases still need review. |
 | 1 | `[ACTIVE]` | Local HTTP, Timer, and Service Bus trigger labs are complete; deployment/configuration cleanup remains later. |
 | 2 | `[ACTIVE]` | Service Bus labs are complete at sprint level; Event Grid concepts are complete locally, with real Azure Event Grid resource creation still optional/pending consent. |
-| 3 | `[ACTIVE]` | Key Vault core lab is complete; App Configuration provider, feature flag, Key Vault reference, and refresh work are active. |
-| 4-10 | `[TODO]` | Data services, containers, observability, and troubleshooting come later in the sprint. |
+| 3 | `[DONE]` | Key Vault retrieval/versioning and App Configuration labels, feature flags, Key Vault references, refresh, sentinel, runtime integration, and failure diagnosis are complete at sprint level. |
+| 4 | `[ACTIVE]` | Cosmos DB core SDK, RU, queries, pagination, and Change Feed are complete; vector policy and similarity-search implementation remain active. |
+| 5-10 | `[TODO]` | PostgreSQL, Redis, containers, orchestration, observability, and troubleshooting come later in the sprint. |
 | 11 | `[TODO]` | Final exam readiness review. |
 
 ## Project Decision
@@ -102,7 +104,7 @@ Available sprint study time: approximately 3 hours per day, or 21 hours per week
 
 The AZ-204 revision is not a separate restart. Existing AZ-204 knowledge is revised while we build the clean AI-200 lab project.
 
-If studying at 1.5 hours/day, the older recommended AI-200 exam-booking window was 2026-10-12 through 2026-11-01. With the 3 hours/day sprint, the target window moves to August 2026, but booking should still wait until the final readiness gate is complete and the live Microsoft study guide has been checked again.
+If studying at 1.5 hours/day, the older recommended AI-200 exam-booking window was 2026-10-12 through 2026-11-01. With a consistent 3 hours/day and the second recovery plan adopted on 2026-07-27, implementation should finish in early September and exam readiness should be evaluated in mid-September. Booking still waits until the final readiness gate is complete and the live Microsoft study guide has been checked again.
 
 ### Accelerated AI-200 Exam Sprint
 
@@ -111,8 +113,10 @@ As of 2026-06-13, the active goal is to prepare for AI-200 in approximately 8 we
 | Sprint target | Date |
 | --- | ---: |
 | Sprint start | 2026-06-13 |
-| Target ready window | 2026-08-08 through 2026-08-13 |
-| Possible exam window | 2026-08-10 through 2026-08-17 |
+| Original target ready window | 2026-08-08 through 2026-08-13 |
+| Revised implementation-complete target | 2026-09-06 |
+| Revised exam-readiness window | 2026-09-14 through 2026-09-21 |
+| Possible exam window | 2026-09-16 through 2026-09-25, only after passing the readiness gate |
 
 To make the 8-week target realistic:
 
@@ -121,6 +125,28 @@ To make the 8-week target realistic:
 3. Avoid optional rabbit holes unless they map directly to an AI-200 objective.
 4. Use the project as the center of learning: API, Functions, messaging, data, containers, security, and observability.
 5. Keep AI-103 as the next path after AI-200: Microsoft Foundry, agents, RAG, multimodal apps, evaluations, and responsible AI.
+
+### Recovery And Revision Plan - 2026-07-18
+
+The learner returned after three full missed study days and reported that earlier material no longer felt fresh. Revision is now built into every session rather than postponed until the end.
+
+| Time | Activity |
+| ---: | --- |
+| 30 minutes | Spaced recall from earlier phases without reading notes first. |
+| 105 minutes | Continue the current implementation target. |
+| 30 minutes | Run exam scenarios and one troubleshooting drill. |
+| 15 minutes | Correct answers, update notes, and set the next target. |
+
+Every seventh study session is a cumulative revision session covering Python/FastAPI, identity, Functions, Service Bus/Event Grid, Key Vault/App Configuration, and completed data services. Final exam booking requires at least two timed mock results of 80% or higher plus confident explanation of every official objective.
+
+### Second Recovery Adjustment - 2026-07-27
+
+- The last study interaction was 2026-07-19.
+- Seven complete study days were missed from 2026-07-20 through 2026-07-26 because of office work.
+- The learner is approximately one week behind the 2026-07-18 recovery schedule.
+- Cosmos DB vector policy configuration and the real similarity query remain the immediate unfinished implementation.
+- At approximately 3 hours/day for six days each week, implementation is now targeted for 2026-09-06 and exam readiness for 2026-09-14 through 2026-09-21.
+- If study time falls below this pace, the exam window should move into late September or early October rather than dropping objectives.
 
 ## Daily Study System
 
@@ -484,48 +510,48 @@ Official objective: develop AI solutions by using Azure Cosmos DB for NoSQL.
 
 ### SDK And Querying
 
-- [ ] [TODO] Explain accounts, databases, containers, items, partition keys, logical partitions, and item IDs.
-- [ ] [TODO] Connect through the SDK.
-- [ ] [TODO] Create, read, update, upsert, and delete items.
-- [ ] [TODO] Perform a point read with the item ID and partition key.
-- [ ] [TODO] Run parameterized queries through the SDK.
-- [ ] [TODO] Explain cross-partition query cost.
+- [x] [DONE] Explain accounts, databases, containers, items, partition keys, logical partitions, and item IDs.
+- [x] [DONE] Connect through the SDK.
+- [x] [DONE] Create, read, update, upsert, and delete items.
+- [x] [DONE] Perform a point read with the item ID and partition key.
+- [x] [DONE] Run parameterized queries through the SDK.
+- [x] [DONE] Explain cross-partition query cost.
 
 ### Performance And Cost
 
-- [ ] [TODO] Explain Request Units (RUs), throughput, latency, throttling, and `429` responses.
-- [ ] [TODO] Compare provisioned and serverless capacity where relevant.
-- [ ] [TODO] Inspect RU charge for point reads and queries.
-- [ ] [TODO] Design and modify indexing policies.
-- [ ] [TODO] Explain included and excluded paths.
-- [ ] [TODO] Compare consistency levels and their tradeoffs.
+- [x] [DONE] Explain Request Units (RUs), throughput, latency, throttling, and `429` responses.
+- [x] [DONE] Compare provisioned and serverless capacity where relevant.
+- [x] [DONE] Inspect RU charge for point reads and queries.
+- [ ] [ACTIVE] Design and modify indexing policies.
+- [x] [DONE] Explain included and excluded paths.
+- [x] [DONE] Compare consistency levels and their tradeoffs.
 - [ ] [TODO] Optimize a query and demonstrate reduced RU consumption or latency.
 
 ### Embeddings And Vector Search
 
-- [ ] [TODO] Store embeddings with application data.
-- [ ] [TODO] Configure a Cosmos DB vector embedding policy.
-- [ ] [TODO] Configure an appropriate vector index.
-- [ ] [TODO] Configure both vector policy and vector indexing policy.
-- [ ] [TODO] Run vector similarity queries for semantic retrieval.
-- [ ] [TODO] Explain `VectorDistance` usage.
-- [ ] [TODO] Combine semantic retrieval with metadata filtering.
-- [ ] [TODO] Compare vector search with ordinary SQL-style filtering.
-- [ ] [TODO] Explain hybrid retrieval as a supporting concept.
+- [ ] [ACTIVE] Store embeddings with application data.
+- [ ] [ACTIVE] Configure a Cosmos DB vector embedding policy.
+- [ ] [ACTIVE] Configure an appropriate vector index.
+- [ ] [ACTIVE] Configure both vector policy and vector indexing policy.
+- [ ] [ACTIVE] Run vector similarity queries for semantic retrieval.
+- [x] [DONE] Explain `VectorDistance` usage.
+- [x] [DONE] Combine semantic retrieval with metadata filtering.
+- [x] [DONE] Compare vector search with ordinary SQL-style filtering.
+- [x] [DONE] Explain hybrid retrieval as a supporting concept.
 
 ### Change Feed Processor
 
-- [ ] [TODO] Explain the change feed, leases, processors, start position, checkpointing, and at-least-once processing.
-- [ ] [TODO] Detect and handle inserted or updated items.
-- [ ] [TODO] Implement a real change-feed processor exercise or equivalent change-feed-processing lab.
-- [ ] [TODO] Make the handler idempotent.
-- [ ] [TODO] Diagnose duplicate processing and missing lease-container configuration.
+- [x] [DONE] Explain the change feed, leases, processors, start position, checkpointing, and at-least-once processing.
+- [x] [DONE] Detect and handle inserted or updated items.
+- [x] [DONE] Implement a real change-feed processor exercise or equivalent change-feed-processing lab.
+- [ ] [ACTIVE] Make the handler idempotent.
+- [x] [DONE] Diagnose duplicate processing and missing lease-container configuration.
 
 ### AI200.CloudBackendLabs Lab
 
-- [ ] [TODO] Add a study-content container and implement persistence, point reads, partition-key queries, and change-feed processing.
-- [ ] [TODO] Store sample study-content embeddings and retrieve semantically similar notes or questions.
-- [ ] [TODO] Measure and record RU costs for representative reads and searches.
+- [ ] [ACTIVE] Add study-content documents to the cost-safe lab container and implement persistence, point reads, partition-key queries, and change-feed processing.
+- [ ] [ACTIVE] Store sample study-content embeddings and retrieve semantically similar notes or questions.
+- [ ] [ACTIVE] Measure and record RU costs for representative reads and searches.
 - [ ] [TODO] Optionally compare with SmartCertify exam-result persistence and change-feed processing for AZ-204 revision.
 
 ## Phase 5 - PostgreSQL And Pgvector
